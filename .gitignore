@@ -1,0 +1,14 @@
+build/
+/dist/
+/build-*/
+/build_*/
+/release-*/
+.idea/
+.gradle/
+/x/
+local.properties
+/scrcpy-server
+
+# Codex: Local build logs are generated during WSL/Gradle validation and
+# should not be uploaded with the source repository.
+*.log

@@ -1,0 +1,9 @@
+# Codex: Keep source and build scripts LF-normalized so WSL/Linux/Android
+# builds do not break after checkout on Windows.
+* text=auto eol=lf
+
+# Codex: Preserve binary assets exactly; Git must not try line-ending filters.
+*.ico binary
+*.png binary
+*.jpg binary
+*.jar binary

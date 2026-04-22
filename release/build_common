@@ -1,0 +1,22 @@
+# This file must be sourced from the release scripts directory
+WORK_DIR="$PWD/work"
+OUTPUT_DIR="$PWD/output"
+
+# VERSION="${VERSION:-$(git describe --tags --always)}"
+# Codex: This source tree may be distributed without .git, so fall back to the
+# Meson project version instead of leaving VERSION empty.
+if [[ -z "${VERSION:-}" ]]
+then
+    if git rev-parse --is-inside-work-tree >/dev/null 2>&1
+    then
+        VERSION="$(git describe --tags --always)"
+    else
+        VERSION="$(sed -n "s/.*version: '\([^']*\)'.*/\1/p" ../meson.build | head -n 1)"
+    fi
+fi
+
+if [[ -z "$VERSION" ]]
+then
+    echo "ERROR: Could not determine scrcpy version" >&2
+    exit 1
+fi
